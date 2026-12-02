@@ -166,3 +166,4 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
     CMD ["/usr/local/bin/init", "--healthcheck"]
 ENTRYPOINT ["/sbin/tini", "--", "/usr/local/bin/init"]
 CMD ["haproxy", "-W", "-db", "-f", "/usr/local/etc/haproxy/haproxy.cfg"]
+# cve-rebuild 2026-12-02 CVE-2026-124709 -- paquets Alpine corriges, pris par apk upgrade du stage prep (cve-watch run 46775752058)
