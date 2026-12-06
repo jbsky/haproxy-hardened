@@ -1,0 +1,33 @@
+# =====================================================================
+#  Version Watch -- les correctifs de l'amont se publient seuls.
+#  La logique vit dans jbsky/hardened-ci (workflow reutilisable, teste) ; la
+#  source est declaree dans `upstream` de .github/hardened-ci.json.
+#
+#  Seule la branche courante est suivie : en changer reste une decision
+#  humaine, reclamee par une issue quand elle arrive en fin de vie.
+# =====================================================================
+name: version-watch
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Relever l'ecart et s'arreter la (ni commit, ni publication, ni issue)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    uses: jbsky/hardened-ci/.github/workflows/version-watch.yml@36de21f80df12d0bbe97b3bb5ff3b5eb28ef2efd # v1.7.0
+    permissions:
+      contents: write
+      actions: write
+      issues: write
+    with:
+      # null sur un run planifie : un booleen type refuse null.
+      dry_run: ${{ inputs.dry_run == true }}
