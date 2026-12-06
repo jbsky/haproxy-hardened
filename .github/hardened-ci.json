@@ -3,6 +3,7 @@
   "version": {
     "key": "haproxy"
   },
+  "upstream": {"key": "haproxy", "source": "haproxy", "eol": "haproxy"},
   "revision": [
     "haproxy",
     "Dockerfile",
