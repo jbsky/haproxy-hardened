@@ -1,5 +1,5 @@
 {
   "haproxy": "3.4.9",
   "haproxy_sha256": "896c55b6029ec2a841617e92a327a335f36a8968e7d51a47eada159673c2f320",
-  "alpine": "3.24"
+  "alpine": "3.25"
 }
