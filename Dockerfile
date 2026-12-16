@@ -25,7 +25,7 @@
 # ---------------------------------------------------------------------
 #  builder : telechargement verifie + compilation durcie
 # ---------------------------------------------------------------------
-FROM alpine:3.25@sha256:5cae533270ab7301a6d13ec3c452b0c9e5b5072dd042cd66a03b3d870b7ee0f1 AS builder
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS builder
 SHELL ["/bin/ash", "-eo", "pipefail", "-c"]
 ARG HAPROXY_VERSION
 ARG HAPROXY_SHA256
@@ -82,7 +82,7 @@ RUN find /out -type f \( -name '*.so*' -o -perm -111 \) > /tmp/cand.list \
 # ---------------------------------------------------------------------
 #  gobuilder : init statique (entrypoint, healthcheck, setup-dirs)
 # ---------------------------------------------------------------------
-FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS gobuilder
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:5f45016684b61f62471a0fb44e9f5db16a4583df2cd2897c8e601123415c124d AS gobuilder
 ARG TARGETOS
 ARG TARGETARCH
 WORKDIR /build
@@ -93,7 +93,7 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH} go build -ldflags
 #  prep : arborescence runtime + cloture de dependances
 #  Le gabarit build-push construit et scanne ce stage a part (Trivy, SBOM).
 # ---------------------------------------------------------------------
-FROM alpine:3.25@sha256:5cae533270ab7301a6d13ec3c452b0c9e5b5072dd042cd66a03b3d870b7ee0f1 AS prep
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS prep
 SHELL ["/bin/ash", "-eo", "pipefail", "-c"]
 # apk upgrade d'abord : `apk add` ne met jamais a jour un paquet deja dans la
 # base (libcrypto3, musl...).
